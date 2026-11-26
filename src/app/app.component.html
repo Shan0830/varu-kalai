@@ -1,0 +1,188 @@
+
+<audio #music src="assets/music/romantic.mp3" loop></audio>
+
+<div class="floating-hearts" aria-hidden="true">
+  <span *ngFor="let heart of [1,2,3,4,5,6,7,8]">♡</span>
+</div>
+
+<nav class="navbar">
+  <a class="brand" href="#home">S & V <span>♡</span></a>
+  <button class="music-button" (click)="toggleMusic()">
+    {{ musicPlaying ? 'Ⅱ Pause Music' : '♫ Play Music' }}
+  </button>
+</nav>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="eyebrow">A LITTLE WORLD MADE FOR YOU</span>
+      <div class="heart-icon">♡</div>
+      <h1>Dear <span>Varalakshmi</span></h1>
+      <p class="hero-subtitle">
+        Every beautiful story has a beginning.
+        Ours started with a phone call.
+      </p>
+      <p class="signature">With love, Shankar Ganesh</p>
+      <button class="primary-button" (click)="startJourney()">
+        Open My Heart <span>♡</span>
+      </button>
+      <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
+    </div>
+  </section>
+
+  @if (started) {
+    <section class="welcome-note">
+      <span>♡ A MESSAGE FOR YOU ♡</span>
+      <h2>I'm so happy you're here.</h2>
+      <p>
+        I wanted to create something special.
+        Not just a website, but a little place
+        where I can keep all my feelings for you.
+      </p>
+    </section>
+  }
+
+  <section class="story section" id="story">
+    <span class="eyebrow">CHAPTER ONE</span>
+    <h2>It Started With A <span>Phone Call</span> ☎</h2>
+    <div class="story-card">
+      <div class="phone-circle">☎</div>
+      <span class="story-label">THE BEGINNING OF US</span>
+      <h3>One call. A thousand feelings.</h3>
+      <p>
+        Who knew that a simple phone call could become
+        the beginning of something so beautiful?
+        One conversation turned into countless moments
+        that I never want to forget.
+      </p>
+      <p class="story-highlight">
+        And now, your voice is one of my favourite sounds. ♡
+      </p>
+    </div>
+  </section>
+
+  <section class="reasons section">
+    <span class="eyebrow">CHAPTER TWO</span>
+    <h2>Reasons Why I <span>Love You</span></h2>
+    <p class="section-description">
+      Tap each heart to discover a little reason.
+    </p>
+
+    <div class="reason-grid">
+      @for (reason of reasons; track $index) {
+        <button
+          class="reason-card"
+          [class.revealed]="revealedReasons.includes($index)"
+          (click)="toggleReason($index)">
+          <span class="reason-heart">
+            {{ revealedReasons.includes($index) ? '♥' : '♡' }}
+          </span>
+          <span>
+            {{ revealedReasons.includes($index)
+              ? reason
+              : 'A little reason why...' }}
+          </span>
+          <small>{{ revealedReasons.includes($index)
+            ? 'FROM MY HEART'
+            : 'TAP TO REVEAL' }}</small>
+        </button>
+      }
+    </div>
+  </section>
+
+  <section class="memories section">
+    <span class="eyebrow">CHAPTER THREE</span>
+    <h2>Our Little <span>Memories</span> 📸</h2>
+    <p class="section-description">
+      Every picture has a story. Every story has you.
+    </p>
+
+    <div class="photo-grid">
+      @for (photo of photos; track photo.src; let i = $index) {
+        <button class="photo-card" (click)="selectedPhoto = i">
+          <img [src]="photo.src" [alt]="photo.caption"
+            loading="lazy">
+          <span>{{ photo.caption }}</span>
+        </button>
+      }
+    </div>
+    <p class="photo-note">
+      Replace these pictures with your favourite photographs together.
+    </p>
+  </section>
+
+  @if (selectedPhoto >= 0) {
+    <div class="photo-modal" (click)="closePhoto()">
+      <button class="close-button" aria-label="Close photo">×</button>
+      <img [src]="photos[selectedPhoto].src"
+        [alt]="photos[selectedPhoto].caption">
+      <p>{{ photos[selectedPhoto].caption }}</p>
+    </div>
+  }
+
+  <section class="letter-section section">
+    <span class="eyebrow">CHAPTER FOUR</span>
+    <h2>A Letter From <span>My Heart</span> 💌</h2>
+    <p class="section-description">
+      There is something I want you to read.
+    </p>
+
+    <button class="envelope" (click)="openLetter()">
+      <span class="envelope-heart">♡</span>
+      {{ letterOpened ? 'Close Letter' : 'Open Your Letter' }}
+    </button>
+
+    @if (letterOpened) {
+      <article class="letter">
+        <span>MY DEAREST VARALAKSHMI,</span>
+        <p>
+          I love you, and I'm grateful to have you in my life.
+        </p>
+        <p>
+          It all began with a phone call, but today you mean
+          so much more to me than words can explain.
+        </p>
+        <p>
+          I may not always find the perfect words,
+          but I hope you always remember how special you are.
+        </p>
+        <p>
+          Thank you for being part of my life.
+          Here's to all the beautiful memories yet to come.
+        </p>
+        <h3>Forever yours,</h3>
+        <h2>Shankar Ganesh ❤️</h2>
+      </article>
+    }
+  </section>
+
+  <section class="surprise-section section">
+    <span class="eyebrow">THE FINAL CHAPTER</span>
+    <h2>One Last <span>Surprise</span> 🎁</h2>
+    <p class="section-description">
+      There's one more thing I want to tell you.
+    </p>
+    <button class="primary-button" (click)="showSurprise()">
+      {{ activeSurprise ? 'Hide Surprise' : 'Unlock Your Surprise ♥' }}
+    </button>
+
+    @if (activeSurprise) {
+      <div class="surprise-message">
+        <div class="big-heart">♥</div>
+        <h2>You are my favourite notification.</h2>
+        <p>
+          Every time my phone rings, I secretly hope it's you.
+          Because hearing from you makes my day.
+        </p>
+        <h3>I LOVE YOU, VARALAKSHMI! 🌷</h3>
+      </div>
+    }
+  </section>
+</main>
+
+<footer>
+  <div class="footer-heart">♡</div>
+  <h2>Made with love.</h2>
+  <p>For Varalakshmi, from Shankar Ganesh.</p>
+  <p class="copyright">A little corner of the internet, just for us · 2026</p>
+</footer>
