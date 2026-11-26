@@ -2,7 +2,9 @@
 <audio #music src="assets/music/romantic.mp3" loop></audio>
 
 <div class="floating-hearts" aria-hidden="true">
-  <span *ngFor="let heart of [1,2,3,4,5,6,7,8]">♡</span>
+  @for (heart of [1,2,3,4,5,6,7,8]; track heart) {
+    <span>♡</span>
+  }
 </div>
 
 <nav class="navbar">

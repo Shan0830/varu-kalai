@@ -29,10 +29,10 @@ export class AppComponent {
   revealedReasons: number[] = [];
 
   photos = [
-    { src: 'assets/photos/photo1.jpg', caption: 'A beautiful memory ❤️' },
-    { src: 'assets/photos/photo2.jpg', caption: 'My favourite smile 🌸' },
-    { src: 'assets/photos/photo3.jpg', caption: 'A moment to remember' },
-    { src: 'assets/photos/photo4.jpg', caption: 'Forever in my heart' }
+    { src: 'assets/photos/photo1.jpeg', caption: 'A beautiful memory ❤️' },
+    { src: 'assets/photos/photo2.jpeg', caption: 'My favourite smile 🌸' },
+    { src: 'assets/photos/photo3.jpeg', caption: 'A moment to remember' },
+    { src: 'assets/photos/photo4.jpeg', caption: 'Forever in my heart' }
   ];
 
   startJourney() {
